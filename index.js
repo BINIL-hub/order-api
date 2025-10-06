@@ -10,11 +10,13 @@ let orders = [];
 
 // Place a new order
 app.post("/api/orders", (req, res) => {
-  const { customerName, item } = req.body;
+  const { customerName, item,price,itemdesc } = req.body;
   const order = {
     id: orders.length + 1,
     customerName,
     item,
+    itemdesc,
+    price,
     status: "Placed",
   };
   orders.push(order);
